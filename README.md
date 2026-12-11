@@ -24,7 +24,7 @@ An IPTV player for Samsung Tizen TVs (2017 and newer, Tizen 3.0+). Built and tes
 
 ### Some of the free English-language channels
 
-![CNN, BBC News, Sky News, CBS News, ABC News, NBC News, Bloomberg, Al Jazeera, ESPN, Cinemax, Paramount, Starz, Discovery, Animal Planet, History, Comedy Central, MTV, Food Network](docs/channels.png)
+![CNN, BBC News, Sky News, ESPN, Cinemax, Paramount, Starz, Discovery, Animal Planet, History, Love Nature, HGTV, Comedy Central, MTV, Food Network, Disney Channel, AMC Thrillers, Cartoon Network](docs/channels.png)
 
 These are public free streams found by iptv-org and Free-TV, so the line-up changes as streams come and go. Screenshots were taken on a PC with the app's test server.
 
