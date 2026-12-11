@@ -1,5 +1,6 @@
 """
-Builds free/working.m3u: the channels from iptv-org/iptv and Free-TV/iptv that actually play,
+Builds free/working.m3u: the channels from iptv-org/iptv, Free-TV/iptv and APSATTV's lists of free
+ad-supported services (Local Now, Xumo, Vizio, LG Channels, TCL) that actually play,
 grouped and sorted by country. Run it on a PC on the same network as the TV (geo-blocking and
 ISP blocks then match what the TV sees). Re-run before a rebuild to refresh the list.
 
@@ -29,7 +30,45 @@ from urllib.parse import urljoin, urlparse
 SOURCES = [
     ("iptv-org", "https://iptv-org.github.io/iptv/index.country.m3u"),
     ("Free-TV", "https://raw.githubusercontent.com/Free-TV/iptv/master/playlist.m3u8"),
+    # Free ad-supported TV services, as collected by APSATTV. Mostly US; a country code in the name
+    # ("(GB)", ".MX", "-AU") marks other regions. Checked like the rest, so region-locked ones drop out.
+    ("Local Now", "https://www.apsattv.com/localnow.m3u"),
+    ("Xumo", "https://www.apsattv.com/xumo.m3u"),
+    ("Vizio", "https://www.apsattv.com/vizio.m3u"),
+    ("LG Channels", "https://www.apsattv.com/lg.m3u"),
+    ("TCL", "https://www.apsattv.com/tcl.m3u"),
 ]
+FAST = {"Local Now", "Xumo", "Vizio", "LG Channels", "TCL"}
+FAST_CC = {
+    "US": "United States", "GB": "United Kingdom", "UK": "United Kingdom", "IE": "Ireland", "CA": "Canada",
+    "AU": "Australia", "NZ": "New Zealand", "DE": "Germany", "AT": "Austria", "CH": "Switzerland",
+    "FR": "France", "BE": "Belgium", "NL": "Netherlands", "ES": "Spain", "PT": "Portugal", "IT": "Italy",
+    "FI": "Finland", "SE": "Sweden", "NO": "Norway", "DK": "Denmark", "MX": "Mexico", "BR": "Brazil",
+    "AR": "Argentina", "CL": "Chile", "CO": "Colombia", "PE": "Peru", "IN": "India", "SA": "Saudi Arabia",
+    "KR": "South Korea", "JP": "Japan",
+}
+FAST_TAGS = re.compile(r"\s*-\s*TCL\b.*$|\s*\(Geo\)|\s+Geo\b|\s+(?:other\s+)?alt\b.*$", re.I)
+FAST_CODE = re.compile(r"\s*(?:\(([A-Z]{2})\)|\.([A-Z]{2})|-([A-Z]{2}))\s*$")
+# Skipped from every source: channels sold on being free ("Xumo Free Kids TV", "24 Hour Free Movies"; not
+# Freeform or Free Speech TV) and filler movie loops.
+SKIP = re.compile(r"\bfree\b(?!\s+speech)|great american romcoms|holiday movie favorites", re.I)
+
+
+def fast_entry(e):
+    """Tidy a FAST-service entry: country from a code in its name, feed tags removed.
+    Returns False when nothing of the name is left."""
+    name = FAST_TAGS.sub("", e["name"]).strip()
+    m = FAST_CODE.search(name)
+    cc = next((g for g in m.groups() if g), None) if m else None
+    if cc and cc in FAST_CC:
+        name = name[:m.start()].strip()
+    e["name"] = name
+    e["country"] = FAST_CC.get(cc, "United States")
+    return bool(name)
+
+
+def name_key(name):
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"\(\d{3,4}[pi]\)|\[[^\]]*\]", "", name.lower()))
 TV_UA = "Mozilla/5.0 (SMART-TV; LINUX; Tizen 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Version/5.0 TV Safari/537.36"
 TIMEOUT = 10      # per network operation
 DEADLINE = 15     # total seconds reading one response
@@ -178,7 +217,10 @@ def main():
         entries += items
 
     iptv_countries = {e.get("group-title", "") for e in entries if e["source"] == "iptv-org"}
+    entries = [e for e in entries if (e["source"] not in FAST or fast_entry(e)) and not SKIP.search(e["name"])]
     for e in entries:
+        if e["source"] in FAST:
+            continue
         g = (e.get("group-title") or "").split(";")[0].strip()
         if e["source"] == "Free-TV":
             g = GROUP_MAP.get(g, g)
@@ -220,20 +262,24 @@ def main():
                 print(f"  {done:>6}/{total}  working {ok:>5} ({ok / done:5.1%})  elapsed {el / 60:4.1f} min  remaining ~{eta / 60:4.1f} min", flush=True)
 
     # Build the playlist: working only, one entry per (country, url), sorted by country then name.
-    seen, keep = set(), []
-    for e in entries:
+    # A FAST-service channel is skipped when a working channel of the same name is already in that
+    # country (the same channel is often on several services, and in iptv-org too).
+    seen, keep, names = set(), [], set()
+    for e in sorted(entries, key=lambda e: e["source"] in FAST):
         if results[e["url"]][0] != "ok":
             continue
         k = (e["country"], e["url"])
-        if k in seen:
+        nk = (e["country"], name_key(e["name"]))
+        if k in seen or (e["source"] in FAST and nk in names):
             continue
         seen.add(k)
+        names.add(nk)
         keep.append(e)
     keep.sort(key=lambda e: (e["country"] == "International", e["country"].casefold(), e["name"].casefold()))
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-    lines = ["#EXTM3U", f"# Working channels from iptv-org/iptv and Free-TV/iptv, checked {stamp}"]
+    lines = ["#EXTM3U", f"# Working channels from iptv-org/iptv, Free-TV/iptv and APSATTV's FAST lists, checked {stamp}"]
     for e in keep:
         attrs = []
         if e.get("tvg-id"):

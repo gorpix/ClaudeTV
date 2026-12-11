@@ -471,6 +471,18 @@ def base_name(name):
     return MARKS.sub("", LABEL.sub("", name)).strip()
 
 
+def show_name(name):
+    """A 24/7 channel's name as shown: just the show ("NCIS CA" -> "NCIS", "The First 48 by A&E" -> "The First 48")."""
+    shown = base_name(name)
+    shown = re.sub(r"^(Pluto TV|MTV|A&E|BBC|PBS)\s+|\s+by (A&E|History|DUST)$", "", FEED_TAG.sub("", shown)) or shown
+    return shown
+
+
+def az_key(name):
+    """Alphabetical, ignoring a leading "The" (as TV listings do)."""
+    return re.sub(r"^the\s+", "", name.casefold())
+
+
 def main():
     args = set(sys.argv[1:])
     src = FREE / "working.m3u"
@@ -589,13 +601,15 @@ def main():
     for i, (g, c) in enumerate(top):
         order[c["url"]] = (g, (i if c["url"] in picked else 100000 + i) - (lift(c) if c["url"] in picked else 0), i)
     groups_in_order = list(dict.fromkeys(g for g, _ in top))
-    top.sort(key=lambda gc: (groups_in_order.index(gc[0]),) + order[gc[1]["url"]][1:])
+    # 24/7 genres: A-Z by show name. Other Top groups: the order above.
+    top.sort(key=lambda gc: (groups_in_order.index(gc[0]),) + (
+        (az_key(show_name(gc[1]["name"])),) if gc[0].startswith("24/7 · ") else order[gc[1]["url"]][1:]))
     rest = [(c.get("group-title", "") or "International", c) for c in chans if c["url"] not in used]
 
     extra = sorted({g.split(":")[0] for g in map(guide, chans) if g and "-" in g.split(":")[0]})
     extra_attr = ";".join(f"{x}={epg_match.source_url(x)}" + (f"@{shifts[x]}" if shifts.get(x) else "") for x in extra)
     out = [f'#EXTM3U x-epg-base="{epg_match.BASE}" x-epg-src="{extra_attr}" x-list-date="{datetime.now():%Y-%m-%d}"',
-           f"# Free channels from iptv-org/iptv and Free-TV/iptv, checked {datetime.now():%Y-%m-%d}. "
+           f"# Free channels from iptv-org/iptv, Free-TV/iptv and APSATTV's FAST lists, checked {datetime.now():%Y-%m-%d}. "
            "Top groups: tools/curated.py. Tags: tools/tag_channels.py"]
     seen, n_guide = set(), 0
     curated_groups = {cat for cat, _ in PICKS if cat not in MERGE}
@@ -627,7 +641,7 @@ def main():
             n_guide += 1
         shown = base_name(c['name'])
         if group.startswith("24/7 · "):   # one show per channel: drop feed tags ("NCIS CA", "Medium (Sweden)")
-            shown = re.sub(r"^(Pluto TV|MTV)\s+", "", FEED_TAG.sub("", shown)) or shown
+            shown = show_name(c["name"])
         out.append(f"#EXTINF:-1{attrs},{shown}")
         if c.get("ua"):
             out.append(f"#EXTVLCOPT:http-user-agent={c['ua']}")

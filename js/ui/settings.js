@@ -102,7 +102,7 @@
     if (S.usbReport) h += '<b>USB test</b><br>' + S.usbReport + '<br><br>';
     if (S.fpsReport) h += '<b>UI frame rate</b><br>' + esc(S.fpsReport) + '<br><br>';
     var hid = App.Live.hiddenCount ? App.Live.hiddenCount() : 0;
-    if (hid) h += '<b>Hidden channels</b><br>' + hid + ' free ' + (hid === 1 ? 'channel' : 'channels') + ' failed twice and ' + (hid === 1 ? 'is' : 'are') + ' hidden until the next list refresh.<br><br>';
+    if (hid) h += '<b>Hidden channels</b><br>' + hid + ' free ' + (hid === 1 ? 'channel' : 'channels') + ' you chose to hide after failing twice ' + (hid === 1 ? 'is' : 'are') + ' hidden until the next list refresh.<br><br>';
     h += '<b>Stream quality</b><br><i>Start at best</i> skips the blurry first seconds. <i>Best only</i> also stops a stream from dropping ' +
       'to lower quality; on a slow connection that means pauses instead of blur. <i>Automatic</i> lets the player decide.<br><br>';
     h += '<b>Tip</b><br>Fill in <b>js/defaults.js</b> on your PC before building, so you don\'t have to type URLs with the remote. ' +

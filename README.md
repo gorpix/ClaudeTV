@@ -14,7 +14,7 @@ An IPTV player for Samsung Tizen TVs (2017 and newer, Tizen 3.0+). Built and tes
 
 ## Features
 
-- **Free TV built in:** thousands of free-to-air channels from iptv-org and Free-TV, checked to play, grouped by country, with hand-picked Top groups
+- **Free TV built in:** thousands of free channels from iptv-org, Free-TV and free ad-supported services (Xumo, Local Now, Vizio, LG Channels, TCL), checked to play, grouped by country, with hand-picked Top groups
 - **Your provider:** M3U playlist URL or Xtream Codes login
 - **Live TV:** fast list for 10,000+ channels, preview window, info banner with stream stats, channel numbers, search, favourites
 - **Guide:** now/next and a full grid, from XMLTV, Xtream, or free guides for the free channels
@@ -26,7 +26,7 @@ An IPTV player for Samsung Tizen TVs (2017 and newer, Tizen 3.0+). Built and tes
 
 ![CNN, BBC News, Sky News, ESPN, Cinemax, Paramount, Starz, Discovery, Animal Planet, History, Love Nature, HGTV, Comedy Central, MTV, Food Network, Disney Channel, AMC Thrillers, Cartoon Network](docs/channels.png)
 
-These are public free streams found by iptv-org and Free-TV, so the line-up changes as streams come and go. Screenshots were taken on a PC with the app's test server.
+These are public free streams found by iptv-org, Free-TV and APSATTV, so the line-up changes as streams come and go. Screenshots were taken on a PC with the app's test server.
 
 ## Install
 
@@ -93,6 +93,6 @@ Top groups and guide matches are edited in `tools/curated.py`. The icon comes fr
 ClaudeTV is MIT licensed (see `LICENSE`). Bundled and used:
 
 - [hls.js](https://github.com/video-dev/hls.js) (Apache 2.0) and [dash.js](https://github.com/Dash-Industry-Forum/dash.js) (BSD 3-Clause), in `js/`
-- Channel lists: [iptv-org/iptv](https://github.com/iptv-org/iptv), [Free-TV/iptv](https://github.com/Free-TV/iptv). Guides: [iptv-epg.org](https://iptv-epg.org), [epg.pw](https://epg.pw), [i.mjh.nz](https://i.mjh.nz)
+- Channel lists: [iptv-org/iptv](https://github.com/iptv-org/iptv), [Free-TV/iptv](https://github.com/Free-TV/iptv), and [APSATTV](https://www.apsattv.com)'s lists of free ad-supported services. Guides: [iptv-epg.org](https://iptv-epg.org), [epg.pw](https://epg.pw), [i.mjh.nz](https://i.mjh.nz)
 - Ratings: [OMDb](https://www.omdbapi.com/). Subtitles: [OpenSubtitles](https://www.opensubtitles.com/)
 - Channel logos belong to their broadcasters. The app hosts no streams; it links to public ones.

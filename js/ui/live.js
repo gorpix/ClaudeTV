@@ -91,11 +91,13 @@
   };
 
   /* ---- Dead free channels ----
-   * A free channel that fails to play on two separate tries is hidden until the free list is rebuilt
-   * (its date changes) or you choose Settings > Show hidden channels. One success clears its count. */
+   * When a free channel fails to play on two separate tries, the app asks whether to hide it. Hidden ones stay
+   * hidden until the free list is rebuilt (its date changes) or you choose Settings > Show hidden channels;
+   * "Keep" stops the question for that channel until the next list. One success clears its count. */
   function deadStore() {
     var d = App.Store.get('dead', null);
     if (!d || d.date !== (L.freeDate || '')) d = { date: L.freeDate || '', n: {} };
+    d.keep = d.keep || {};
     return d;
   }
   L.isDead = function (id) { return (deadStore().n[id] || 0) >= 2; };
@@ -108,9 +110,14 @@
     if (!App.isTV && !/[?&]testdead=1/.test(location.search)) return;
     if (!ch || !ch.free || navigator.onLine === false) return;   // no network: not the channel's fault
     var d = deadStore();
-    d.n[ch.id] = (d.n[ch.id] || 0) + 1;
-    App.Store.set('dead', d);
-    if (d.n[ch.id] >= 2) hideNow(ch);
+    if (d.keep[ch.id] || d.n[ch.id] >= 2) return;
+    if ((d.n[ch.id] || 0) < 1) { d.n[ch.id] = 1; App.Store.set('dead', d); return; }
+    if (App.OSD.isOpen()) return;                  // another question is up: ask on the next failure
+    App.OSD.confirm(ch.name + ' failed to play twice. Hide it from the channel list?', ['Hide', 'Keep']).then(function (b) {
+      var d = deadStore();
+      if (b === 0) { d.n[ch.id] = 2; App.Store.set('dead', d); hideNow(ch); }
+      else { delete d.n[ch.id]; d.keep[ch.id] = 1; App.Store.set('dead', d); }   // Keep, or Back
+    });
   }
   function noteOk(ch) {
     if (!ch || !ch.free) return;
@@ -131,7 +138,7 @@
       if (g) L.cl.setItems(g.items, Math.min(L.cl.index, g.items.length - 1));
       L.gl.refresh();
     }
-    App.OSD.toast(ch.name + ' failed twice and is now hidden. Settings > Show hidden channels brings it back.', true, 6000);
+    App.OSD.toast(ch.name + ' is now hidden. Settings > Show hidden channels brings it back.', true, 6000);
   }
 
   L.owns = function () { var c = App.Player.current(); return !!(c && c.opts.owner === 'live'); };

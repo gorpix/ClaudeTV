@@ -51,7 +51,9 @@ body.pc #html5player { display: block; }
 .empty { padding: 40px 30px; font-size: 26px; color: var(--dim); line-height: 1.5; }
 
 #hints { position: absolute; left: 0; top: 1030px; width: 1920px; height: 50px; background: var(--bg);
-  font-size: 22px; color: var(--dim); line-height: 50px; padding: 0 40px; white-space: nowrap; overflow: hidden; }
+  font-size: 22px; color: var(--dim); line-height: 50px; padding: 0 40px; white-space: nowrap; overflow: hidden;
+  display: flex; align-items: center; }   /* flex: badges and labels share one centre line */
+#hints .k { flex: none; }
 .k { display: inline-block; min-width: 28px; height: 28px; line-height: 28px; text-align: center; border-radius: 6px;
   background: var(--panel2); color: #fff; padding: 0 8px; margin: 0 8px 0 24px; font-size: 18px; vertical-align: middle; }
 .k.red { background: #c62f34; } .k.green { background: #2e9a4a; } .k.yellow { background: #c9a227; color: #111; } .k.blue { background: #2f6fd6; }
