@@ -1,0 +1,18 @@
+#EXTM3U url-tvg="/test/epg.xml"
+#EXTINF:-1 tvg-id="ch1" tvg-name="Bunny HLS" tvg-logo="/poster/1.svg" group-title="HLS test streams",Bunny HLS
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch2" tvg-name="Apple Bipbop" tvg-logo="/poster/2.svg" group-title="HLS test streams",Apple Bipbop (TS segments)
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8
+#EXTINF:-1 tvg-id="ch3" tvg-name="Sintel trailer" tvg-logo="/poster/3.svg" group-title="MP4 test files, with commas",Sintel trailer
+https://media.w3.org/2010/05/sintel/trailer.mp4
+#EXTINF:-1 tvg-id="ch4" tvg-name="Bunny trailer" tvg-logo="/poster/4.svg" group-title="MP4 test files, with commas",Bunny trailer
+https://media.w3.org/2010/05/bunny/trailer.mp4
+#EXTINF:-1 tvg-id="ch5" tvg-logo="/poster/5.svg" group-title="HLS test streams",Bunny HLS again (duplicate URL)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="ch6" tvg-chno="42" tvg-logo="/poster/6.svg" group-title="MP4 test files, with commas",Sintel (number 42)
+https://media.w3.org/2010/05/sintel/trailer.mp4
+#EXTINF:-1 tvg-id="nomatch" group-title="Broken",Dead link (tests error handling)
+http://127.0.0.1:9/nothing.ts
+#EXTINF:-1,Bare entry with no attributes
+#EXTVLCOPT:http-user-agent=TestAgent/1.0
+https://media.w3.org/2010/05/bunny/trailer.mp4
