@@ -4,6 +4,14 @@ An IPTV player for Samsung Tizen TVs (2017 and newer, Tizen 3.0+). Built and tes
 
 **Beta.** An unofficial hobby project, not affiliated with Anthropic or Samsung.
 
+![Channel list with preview and guide](docs/channel-list.jpg)
+
+| Info banner (OK) | Details and stream stats (OK again) |
+|---|---|
+| ![Info banner](docs/info-banner.jpg) | ![Details and stream stats](docs/details-stats.jpg) |
+
+![Programme guide](docs/guide.png)
+
 ## Features
 
 - **Free TV built in:** thousands of free-to-air channels from iptv-org and Free-TV, checked to play, grouped by country, with hand-picked Top groups
@@ -13,6 +21,12 @@ An IPTV player for Samsung Tizen TVs (2017 and newer, Tizen 3.0+). Built and tes
 - **Ratings:** IMDb, Rotten Tomatoes and Metacritic from OMDb, on shows, films and series
 - **Movies and Series** (Xtream): posters, seasons, resume, online subtitles from OpenSubtitles
 - **USB recording** (experimental)
+
+### Some of the free English-language channels
+
+![CNN, BBC News, Sky News, CBS News, ABC News, NBC News, Bloomberg, Al Jazeera, ESPN, Cinemax, Paramount, Starz, Discovery, Animal Planet, History, Comedy Central, MTV, Food Network](docs/channels.png)
+
+These are public free streams found by iptv-org and Free-TV, so the line-up changes as streams come and go. Screenshots were taken on a PC with the app's test server.
 
 ## Install
 

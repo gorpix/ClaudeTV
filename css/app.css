@@ -142,15 +142,13 @@ body.pc #html5player { display: block; }
 /* Info box: a see-through card in the lower right corner (overrides the full-width bar above). */
 #banner { left: auto; right: 60px; bottom: 60px; width: 880px; height: auto; min-height: 190px; padding: 24px 28px;
   background: rgba(10, 10, 10, 0.90); align-items: flex-start; }
-#banner .b-logo, #banner .b-logo.lbg { width: 132px; height: 96px; margin-right: 24px; padding: 8px; }
-#banner .b-logo img, #banner .b-logo.lbg img { max-width: 116px; max-height: 80px; }
 #banner .b-head { font-size: 32px; padding-right: 110px; }
 #banner .b-now { font-size: 26px; margin-top: 10px; }
 #banner .b-next { font-size: 22px; margin-top: 8px; }
 #banner .b-side { position: absolute; right: 26px; top: 20px; width: auto; font-size: 20px; }
 #banner .b-side .clock { font-size: 30px; }
-#banner .b-logo { width: 200px; height: 170px; display: flex; align-items: center; justify-content: center; margin-right: 34px; }
-#banner .b-logo img { max-width: 200px; max-height: 150px; }
+#banner .b-logo { width: 132px; height: 96px; flex: none; display: flex; align-items: center; justify-content: center; margin-right: 24px; padding: 8px; box-sizing: border-box; }
+#banner .b-logo img { max-width: 116px; max-height: 80px; }
 #banner .b-main { flex: 1; min-width: 0; }
 #banner .b-head { font-size: 40px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #banner .b-head .num { color: var(--accent); margin-right: 20px; }
@@ -304,8 +302,7 @@ body.pc #html5player { display: block; }
 /* White tile behind logos that are dark artwork on a transparent background (marked x-logo-bg="w"). */
 .ch .logo.lbg { background: #fff; border-radius: 8px; padding: 4px 6px; box-sizing: border-box; }
 .ch .logo.lbg img { max-width: 72px; max-height: 48px; }
-#banner .b-logo.lbg { background: #fff; border-radius: 14px; padding: 14px; box-sizing: border-box; height: 150px; }
-#banner .b-logo.lbg img { max-width: 172px; max-height: 122px; }
+#banner .b-logo.lbg { background: #fff; border-radius: 12px; }
 
 /* ---------- motion: short, ease-out, transform/opacity only (GPU-composited on the TV) ---------- */
 .vl-hl { position: absolute; left: 10px; right: 10px; top: 0; border-radius: 10px; background: var(--panel2);
