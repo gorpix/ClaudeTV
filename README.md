@@ -2,7 +2,7 @@
 
 An IPTV player for Samsung Tizen TVs (2017 and newer, Tizen 3.0+). Built and tested on a 2019 RU8000 (Tizen 5.0).
 
-An unofficial hobby project, not affiliated with Anthropic or Samsung.
+**Beta.** An unofficial hobby project, not affiliated with Anthropic or Samsung.
 
 ## Features
 
